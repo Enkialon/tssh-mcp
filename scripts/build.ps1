@@ -44,7 +44,7 @@ foreach ($t in $targets) {
     go build -trimpath -ldflags "-s -w -X main.version=$Version" -o (Join-Path $stage "tssh-mcp$ext") ./cmd/tssh-mcp
     if ($LASTEXITCODE -ne 0) { throw "go build failed for $name" }
 
-    Copy-Item README.md $stage
+    Copy-Item README.md, INSTALL.md $stage
     if ($t.GOOS -eq "windows") {
         Compress-Archive -Path $stage -DestinationPath (Join-Path $Out "$name.zip") -Force
     }

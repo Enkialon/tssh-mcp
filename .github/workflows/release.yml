@@ -74,7 +74,7 @@ jobs:
           stage="dist/${name}"
           mkdir -p "$stage"
           cp "dist/tssh-mcp${ext}" "$stage/"
-          cp README.md "$stage/"
+          cp README.md INSTALL.md "$stage/"
           rm -f "dist/tssh-mcp${ext}"
           if [[ "$GOOS" == "windows" ]]; then
             (cd dist && zip -qr "${name}.zip" "$name")
@@ -108,7 +108,7 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          sha256sum ./*.tar.gz ./*.zip > SHA256SUMS.txt
+          sha256sum tssh-mcp_*.tar.gz tssh-mcp_*.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Create GitHub release

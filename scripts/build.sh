@@ -44,7 +44,7 @@ for target in "${TARGETS[@]}"; do
     -ldflags "-s -w -X main.version=${VERSION}" \
     -o "$stage/tssh-mcp${ext}" ./cmd/tssh-mcp
 
-  cp README.md "$stage/"
+  cp README.md INSTALL.md "$stage/"
 
   if [[ "$GOOS" == "windows" ]]; then
     (cd "$OUT" && zip -qr "${name}.zip" "$name")
@@ -54,7 +54,7 @@ for target in "${TARGETS[@]}"; do
   rm -rf "$stage"
 done
 
-(cd "$OUT" && sha256sum ./*.tar.gz ./*.zip > SHA256SUMS.txt)
+(cd "$OUT" && sha256sum tssh-mcp_*.tar.gz tssh-mcp_*.zip > SHA256SUMS.txt)
 echo
 echo "done: $OUT/"
 ls -lh "$OUT"
