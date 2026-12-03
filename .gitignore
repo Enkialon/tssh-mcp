@@ -1,3 +1,4 @@
 tssh-mcp.exe
+dist/
 smoke_*.txt
 smoke_*.jsonl

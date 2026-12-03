@@ -18,7 +18,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const version = "0.1.0"
+// version is overridden at build time with -ldflags "-X main.version=...".
+var version = "1.0.0"
 
 const instructions = `tssh-mcp runs commands on remote machines through the local tssh client.
 - Call ssh_list_hosts first and use the returned aliases unchanged.

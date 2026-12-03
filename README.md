@@ -25,9 +25,22 @@ Go 只负责 MCP 协议、参数校验、进程管理、超时、输出截断和
 `ssh_exec` 参数：`host`、`command`、`timeout_seconds`（默认 60，最大 600）、`max_output_bytes`（默认 256 KiB，最大 4 MiB）。
 `ssh_read_file` 参数：`host`、`path`、`max_bytes`（默认 256 KiB，最大 4 MiB）。
 
-## 构建
+## 下载发布包
 
-要求 Go **1.25+**（官方 MCP SDK 的要求）。
+推送 `v*` 标签后，GitHub Actions 会自动构建并发布以下包（见 [Releases](https://github.com/Enkialon/tssh-mcp/releases)）：
+
+| 平台 | 文件 |
+| --- | --- |
+| Linux amd64 | `tssh-mcp_<version>_linux_amd64.tar.gz` |
+| Linux arm64 | `tssh-mcp_<version>_linux_arm64.tar.gz` |
+| Windows amd64 | `tssh-mcp_<version>_windows_amd64.zip` |
+| Windows arm64 | `tssh-mcp_<version>_windows_arm64.zip` |
+
+解压后得到 `tssh-mcp`（Windows 为 `tssh-mcp.exe`）和 `README.md`，放到任意目录即可。发布页同时提供 `SHA256SUMS.txt` 校验文件。
+
+## 本地构建
+
+要求 Go **1.26+**（`go.mod` 声明的版本，官方 MCP SDK 要求 1.25+）。
 
 ```powershell
 cd V:\project\github\tssh-mcp
@@ -43,6 +56,39 @@ go build -o tssh-mcp.exe ./cmd/tssh-mcp
 
 > 如果 PATH 里的 Go 太旧，例如 scoop 装的旧版本，先切换到新版再构建：
 > `scoop reset go@1.26.4`
+
+## 本地打包
+
+不想等 CI 时，可以在本机直接产出与 Release 相同的压缩包：
+
+```powershell
+# Windows（PowerShell）
+.\scripts\build.ps1              # 版本号取 git describe
+.\scripts\build.ps1 -Version 1.0.0
+```
+
+```bash
+# Linux / macOS
+./scripts/build.sh              # 版本号取 git describe
+./scripts/build.sh 1.0.0
+```
+
+产物在 `dist/`：
+
+- `tssh-mcp_<version>_linux_{amd64,arm64}.tar.gz`
+- `tssh-mcp_<version>_windows_{amd64,arm64}.zip`
+- `SHA256SUMS.txt`
+
+> Linux 下需要 `zip` 命令，例如 `sudo apt install zip`。
+
+发布新版本：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+推送标签后 `.github/workflows/release.yml` 会自动构建四个平台的包并创建 GitHub Release；也可以在 Actions 页面手动运行该 workflow，只产出构建产物、不发布。
 
 ## 接入 AI 客户端
 
